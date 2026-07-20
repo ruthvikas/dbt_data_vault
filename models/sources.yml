@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw data loaded into Snowflake
+    database: DV_DB
+    schema: RAW
+
+    tables:
+      - name: customers
+        description: Customer raw table
+
+      - name: products
+        description: Product raw table
+
+      - name: customer_product
+        description: Customer Product relationship

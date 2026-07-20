@@ -1,0 +1,10 @@
+{{ config(
+    materialized='table',
+    schema='STAGING'
+) }}
+
+select
+    customer_id,
+    customer_name,
+    city
+from {{ source('raw', 'customers') }}

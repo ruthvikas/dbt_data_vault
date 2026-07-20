@@ -1,0 +1,168 @@
+version: 2
+
+models:
+
+  - name: hub_customer
+    description: "Hub table storing unique customer business keys."
+
+    columns:
+      - name: customer_hk
+        description: "Hash key generated from Customer Business Key."
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_bk
+        description: "Customer Business Key."
+        tests:
+          - unique
+          - not_null
+
+      - name: load_date
+        tests:
+          - not_null
+
+      - name: record_source
+        tests:
+          - not_null
+
+
+  - name: hub_product
+    description: "Hub table storing unique product business keys."
+
+    columns:
+      - name: product_hk
+        description: "Hash key generated from Product Business Key."
+        tests:
+          - unique
+          - not_null
+
+      - name: product_bk
+        description: "Product Business Key."
+        tests:
+          - unique
+          - not_null
+
+      - name: load_date
+        tests:
+          - not_null
+
+      - name: record_source
+        tests:
+          - not_null
+
+
+  - name: link_customer_product
+    description: "Link table connecting Customer and Product."
+
+    columns:
+
+      - name: customer_product_link_hk
+        description: "Hash key representing Customer-Product relationship."
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_hk
+        description: "Customer Hash Key."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hub_customer')
+                field: customer_hk
+
+      - name: product_hk
+        description: "Product Hash Key."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hub_product')
+                field: product_hk
+
+      - name: customer_bk
+        tests:
+          - not_null
+
+      - name: product_bk
+        tests:
+          - not_null
+
+      - name: load_date
+        tests:
+          - not_null
+
+      - name: record_source
+        tests:
+          - not_null
+
+
+  - name: sat_customer
+    description: "Satellite table storing customer descriptive attributes."
+
+    columns:
+
+      - name: customer_hk
+        description: "Customer Hash Key."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hub_customer')
+                field: customer_hk
+
+      - name: customer_bk
+        tests:
+          - not_null
+
+      - name: customer_name
+        tests:
+          - not_null
+
+      - name: city
+        tests:
+          - not_null
+
+      - name: load_date
+        tests:
+          - not_null
+
+      - name: record_source
+        tests:
+          - not_null
+
+
+  - name: sat_product
+    description: "Satellite table storing product descriptive attributes."
+
+    columns:
+
+      - name: product_hk
+        description: "Product Hash Key."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hub_product')
+                field: product_hk
+
+      - name: product_bk
+        tests:
+          - not_null
+
+      - name: product_name
+        tests:
+          - not_null
+
+      - name: category
+        tests:
+          - not_null
+
+      - name: load_date
+        tests:
+          - not_null
+
+      - name: record_source
+        tests:
+          - not_null
